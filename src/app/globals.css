@@ -1,26 +1,212 @@
 @import "tailwindcss";
 
+/* REDESIGN: Option B light-neutral + single teal accent. No bg gradients. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f8f7;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --foreground: #09090b;
+  --foreground-secondary: #52525b;
+  --foreground-muted: #a1a1aa;
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-subtle: #f0fdfa;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-subtle: #fef2f2;
+  --sidebar: #09090b;
+  --sidebar-text: #a1a1aa;
+  --sidebar-active: #fafafa;
+  --sidebar-hover: rgba(255, 255, 255, 0.06);
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
 @theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-active: var(--sidebar-active);
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    @apply transition-colors duration-100;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 2px var(--accent-subtle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Page chrome */
+  .page-shell {
+    @apply mx-auto w-full max-w-[1100px] px-4 py-6 sm:px-5 sm:py-8 md:py-10;
+  }
+
+  .page-header {
+    @apply mb-5 flex flex-wrap items-end justify-between gap-3 md:mb-8 md:gap-4;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-foreground md:text-3xl;
+  }
+
+  .page-desc {
+    @apply mt-1 text-sm text-foreground-secondary;
+  }
+
+  .section-label {
+    @apply text-xs font-medium uppercase tracking-widest text-foreground-muted;
+  }
+
+  .surface {
+    @apply rounded-md border border-border bg-surface;
+  }
+
+  .divider {
+    @apply border-t border-border;
+  }
+
+  .link-underline {
+    @apply text-foreground-secondary underline-offset-4 hover:underline;
+  }
+
+  .link-accent {
+    @apply text-accent underline-offset-4 hover:underline;
+  }
+
+  /* Auth: premium atmosphere + motion (respect reduced-motion via base) */
+  .auth-page-wash {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(15, 118, 110, 0.12), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(15, 118, 110, 0.06), transparent 50%),
+      var(--background);
+  }
+
+  .auth-atmosphere {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 20% 20%, rgba(45, 212, 191, 0.22), transparent 55%),
+      radial-gradient(ellipse 55% 45% at 85% 75%, rgba(15, 118, 110, 0.45), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 60% 40%, rgba(255, 255, 255, 0.06), transparent 50%);
+    animation: auth-orb-drift 18s ease-in-out infinite alternate;
+  }
+
+  .auth-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.18;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+  }
+
+  .auth-fade-in {
+    animation: auth-fade-in 520ms ease both;
+  }
+
+  .auth-fade-in-up {
+    animation: auth-fade-in-up 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes auth-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes auth-fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes auth-orb-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(2%, -1.5%, 0) scale(1.04);
+    }
+  }
 }

@@ -56,37 +56,6 @@ export function CustomerTopNav({ fullName }: { fullName?: string | null }) {
   );
 }
 
-/** Mobile: menu links under the brand bar (always visible) */
-export function CustomerMobileTopNav() {
-  const pathname = usePathname();
-
-  return (
-    <nav
-      className="flex gap-1 overflow-x-auto border-t border-border px-3 py-2 md:hidden"
-      aria-label="Customer mobile top"
-    >
-      {navItems.map((item) => {
-        const active = isNavActive(pathname, item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors",
-              active
-                ? "bg-accent-subtle font-medium text-accent"
-                : "text-foreground-secondary hover:bg-surface-muted",
-            )}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
-
 export function CustomerBottomNav() {
   const pathname = usePathname();
 

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { LogoutButton } from "@/components/auth/logout-button";
 import {
   CustomerBottomNav,
-  CustomerMobileTopNav,
   CustomerTopNav,
 } from "@/components/customer/customer-nav";
 import { createClient } from "@/lib/supabase/server";
@@ -38,13 +37,11 @@ export default async function CustomerLayout({
           </Link>
           <div className="flex items-center gap-2">
             <CustomerTopNav fullName={profile?.full_name} />
-            {/* Mobile: always-visible logout */}
             <div className="md:hidden">
               <LogoutButton label="Keluar" size="sm" tone="danger" />
             </div>
           </div>
         </div>
-        <CustomerMobileTopNav />
       </header>
       <main className="page-shell pb-24 md:pb-10">{children}</main>
       <CustomerBottomNav />

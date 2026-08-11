@@ -42,19 +42,20 @@ export default async function AdminLayout({
             {profile?.full_name}
           </p>
           <LogoutButton
-            label="Logout"
+            label="Keluar"
             fullWidth
-            showIcon
-            className="h-10 border border-[var(--sidebar-border)] bg-transparent px-3 text-sidebar-text hover:bg-[var(--sidebar-hover)] hover:text-sidebar-active"
+            tone="sidebar"
+            size="default"
+            className="h-10 justify-start px-3"
           />
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 border-b border-border bg-surface md:hidden">
-          <div className="flex h-12 items-center justify-between px-4">
+          <div className="flex h-12 items-center justify-between gap-3 px-4">
             <p className="text-sm font-semibold">Hearing Care</p>
-            <LogoutButton />
+            <LogoutButton label="Keluar" size="sm" tone="danger" />
           </div>
           <AdminMobileNav />
         </header>

@@ -27,11 +27,20 @@ export default async function ProfilePage() {
         <p className="text-sm text-danger">Profil tidak ditemukan.</p>
       )}
 
-      <div className="mt-8 max-w-[720px] border-t border-border pt-6 md:hidden">
-        <p className="mb-3 text-sm text-foreground-secondary">
-          Selesai memakai aplikasi?
+      <div className="mt-8 max-w-[720px] border border-border bg-surface p-5">
+        <p className="text-sm font-medium text-foreground">Keluar aplikasi</p>
+        <p className="mt-1 text-sm text-foreground-secondary">
+          Akhiri sesi di perangkat ini. Anda bisa masuk lagi kapan saja.
         </p>
-        <LogoutButton label="Keluar dari akun" />
+        <div className="mt-4">
+          <LogoutButton
+            label="Keluar dari akun"
+            fullWidth
+            tone="danger"
+            size="lg"
+            className="h-11"
+          />
+        </div>
       </div>
     </div>
   );
